@@ -611,7 +611,7 @@ export const GLOSSARY: GlossaryEntry[] = [
     mixUp: 'Confusing // with a comment! In Python comments use `#`, never `//`.',
     checkQ: 'What is 17 // 5?',
     checkA: '3 (drops the leftover 2).',
-    related: ['modulus', 'remainder', 'int'],
+    related: ['modulus', 'float', 'int'],
   },
   {
     id: 'modulus',
@@ -1205,7 +1205,7 @@ export const GLOSSARY: GlossaryEntry[] = [
     mixUp: 'Using `//` for comments (that is floor division in Python!).',
     checkQ: 'Does a `#` comment slow down your program?',
     checkA: 'Not at all—Python completely ignores comments when executing.',
-    related: ['lexer', 'debugging', 'syntax'],
+    related: ['lexer', 'bug', 'syntax'],
   },
   {
     id: 'f_string',

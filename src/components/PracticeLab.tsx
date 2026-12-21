@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowUp, ArrowDown, CheckCircle2, Eye, Lightbulb, RotateCcw } from 'lucide-react';
 import { LessonDefinition } from '../types';
+import { renderRichInline } from '../utils/richText';
 
 interface PracticeLabProps {
   lesson: LessonDefinition;
@@ -92,7 +93,7 @@ export const PracticeLab: React.FC<PracticeLabProps> = ({
       {/* 1. Predict the Output */}
       <div className="rounded-lg border border-slate-700 bg-slate-800/70 p-3.5 space-y-2.5">
         <div className="text-[11px] font-semibold text-sky-300">1. Predict</div>
-        <p className="text-xs text-slate-200 leading-relaxed">{predict.prompt}</p>
+        <p className="text-xs text-slate-200 leading-relaxed">{renderRichInline(predict.prompt, true)}</p>
         {predict.code && (
           <pre className="rounded bg-slate-950 border border-slate-700 p-2.5 text-[11.5px] font-mono text-slate-100 overflow-x-auto">
             {predict.code}
@@ -129,7 +130,7 @@ export const PracticeLab: React.FC<PracticeLabProps> = ({
           })}
         </div>
         {predictChoice !== null && (
-          <p className="text-xs text-slate-300 leading-relaxed pt-1">{predict.explanation}</p>
+          <p className="text-xs text-slate-300 leading-relaxed pt-1">{renderRichInline(predict.explanation, true)}</p>
         )}
       </div>
 
@@ -158,10 +159,10 @@ export const PracticeLab: React.FC<PracticeLabProps> = ({
             Check Answer
           </button>
           {blankChecked === true && (
-            <span className="text-xs text-emerald-300">{fillBlank.successNote}</span>
+            <span className="text-xs text-emerald-300">{renderRichInline(fillBlank.successNote, true)}</span>
           )}
           {blankChecked === false && (
-            <span className="text-xs text-rose-300">Hint: {fillBlank.hint}</span>
+            <span className="text-xs text-rose-300">Hint: {renderRichInline(fillBlank.hint, true)}</span>
           )}
         </div>
       </div>
@@ -233,7 +234,7 @@ export const PracticeLab: React.FC<PracticeLabProps> = ({
       {/* 4. Quick Vote Quiz */}
       <div className="rounded-lg border border-slate-700 bg-slate-800/70 p-3.5 space-y-2.5">
         <div className="text-[11px] font-semibold text-violet-300">4. Quick Vote Quiz</div>
-        <p className="text-xs text-slate-200 leading-relaxed">{quickVote.prompt}</p>
+        <p className="text-xs text-slate-200 leading-relaxed">{renderRichInline(quickVote.prompt, true)}</p>
         <div className="grid grid-cols-1 gap-1.5">
           {quickVote.options.map((opt, i) => {
             const chosen = voteChoice === i;
@@ -263,7 +264,7 @@ export const PracticeLab: React.FC<PracticeLabProps> = ({
           })}
         </div>
         {voteChoice !== null && (
-          <p className="text-xs text-slate-300 leading-relaxed pt-1">{quickVote.explanation}</p>
+          <p className="text-xs text-slate-300 leading-relaxed pt-1">{renderRichInline(quickVote.explanation, true)}</p>
         )}
       </div>
     </div>

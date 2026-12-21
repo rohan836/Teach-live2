@@ -304,8 +304,8 @@ export default function App() {
             <Menu className="w-4 h-4" />
             <span className="hidden sm:inline">Menu</span>
           </button>
-          <div className="min-w-0 flex items-center gap-2">
-            <span className="font-display text-sm sm:text-base font-semibold text-[#1C1917] truncate">
+          <div className="min-w-0 flex-1 flex items-center gap-2 overflow-hidden">
+            <span className="font-display text-sm sm:text-base font-semibold text-[#1C1917] truncate whitespace-nowrap">
               {lesson.num}. {lesson.title}
             </span>
           </div>
@@ -394,8 +394,8 @@ export default function App() {
       >
         {/* LEFT PANEL — Warm Paper Learn & Visual Stage */}
         <section
-          className="flex flex-col min-w-0 min-h-0 bg-[#FAF7F2] lg:h-full"
-          style={{ flexBasis: typeof window !== 'undefined' && window.innerWidth >= 1024 ? `${prefs.splitPct}%` : undefined }}
+          className="flex flex-col min-w-0 min-h-0 bg-[#FAF7F2] lg:h-full lg:basis-[var(--split-pct)] lg:shrink-0"
+          style={{ '--split-pct': `${prefs.splitPct}%` } as React.CSSProperties}
         >
           {/* Left Panel Tabs */}
           <div className="px-4 py-2 border-b border-[#E7E2D9] bg-[#FCFBF8] flex items-center justify-between gap-2 shrink-0">

@@ -7,7 +7,7 @@ export const DEFAULT_ROSTER: string[] = Array.from({ length: 40 }, (_, i) => `Sl
 export const DEFAULT_PREFS: AppPreferences = {
   wordHints: true,
   textScale: 'md',
-  splitPct: 54,
+  splitPct: 56,
   swapped: false,
   soundOn: true,
   completedLessons: [],
@@ -22,7 +22,7 @@ export function loadPrefs(): AppPreferences {
     return {
       wordHints: typeof parsed.wordHints === 'boolean' ? parsed.wordHints : DEFAULT_PREFS.wordHints,
       textScale: parsed.textScale === 'sm' || parsed.textScale === 'md' || parsed.textScale === 'lg' ? parsed.textScale : 'md',
-      splitPct: typeof parsed.splitPct === 'number' ? Math.min(72, Math.max(34, parsed.splitPct)) : 54,
+      splitPct: typeof parsed.splitPct === 'number' ? Math.min(72, Math.max(34, parsed.splitPct)) : 56,
       swapped: typeof parsed.swapped === 'boolean' ? parsed.swapped : false,
       soundOn: typeof parsed.soundOn === 'boolean' ? parsed.soundOn : true,
       completedLessons: Array.isArray(parsed.completedLessons) ? parsed.completedLessons : [],

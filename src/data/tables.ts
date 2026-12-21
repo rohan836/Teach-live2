@@ -160,7 +160,7 @@ export const TABLES: Record<TableId, ReferenceTable> = {
       { symbol: '2score', plainName: 'Invalid', isValid: false, does: 'Cannot START with a digit.', analogy: 'Use score_2 instead.', example: '2score = 95', output: 'SyntaxError', watchOut: 'Start with a-z or _.', glossaryId: 'syntax_error' },
       { symbol: 'total_bill', plainName: 'Valid', isValid: true, does: 'Descriptive and easy to read.', analogy: 'Much clearer than x or t.', example: 'total_bill = 340', output: '340', watchOut: 'Prefer clear nouns.', glossaryId: 'label', liveCode: 'total_bill = 340\nprint(total_bill)' },
       { symbol: 'for', plainName: 'Invalid', isValid: false, does: 'Reserved Python keyword (also if, def, class, True).', analogy: 'Use lap_count or total.', example: 'for = 10', output: 'SyntaxError', watchOut: 'No keywords.', glossaryId: 'syntax_error' },
-      { symbol: 'total-bill', plainName: 'Invalid', isValid: false, does: 'Python sees `-` as subtraction!', analogy: 'Use total_bill instead.', example: 'total-bill = 50', output: 'SyntaxError', watchOut: 'Use _ not -.', glossaryId: 'snake_case' },
+      { symbol: 'total-bill', plainName: 'Invalid', isValid: false, does: 'Python sees - as subtraction!', analogy: 'Use total_bill instead.', example: 'total-bill = 50', output: 'SyntaxError', watchOut: 'Use _ not -.', glossaryId: 'snake_case' },
       { symbol: 'name ≠ Name', plainName: 'Case-Sensitive', isValid: true, does: 'Python treats lowercase and capital letters as completely different boxes.', analogy: 'Stick to all lowercase.', example: 'name="A"; Name="B"', output: 'two boxes!', watchOut: 'Capital typo → NameError.', glossaryId: 'name_error', liveCode: 'name = "Asha"\nName = "Vikram"\nprint(name, "vs", Name)' },
     ],
   },

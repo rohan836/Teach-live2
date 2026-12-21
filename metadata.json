@@ -1,6 +1,6 @@
 {
-  "name": "Remix Untitled",
-  "description": "",
+  "name": "PyStudio — Interactive Python Learning Studio",
+  "description": "Learn Python from first principles with 12 interactive lessons, live-recalculating reference tables, 12 everyday mini-projects, clickable concepts everywhere, and real in-browser CPython 3.12 tracing.",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"

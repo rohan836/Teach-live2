@@ -4,6 +4,7 @@ import { GLOSSARY, GLOSSARY_MAP } from '../data/glossary';
 import { TABLE_ORDER, TABLES } from '../data/tables';
 import { HubSection, TableId } from '../types';
 import { ReferenceTableCard } from './ReferenceTablesView';
+import { renderRichInline } from '../utils/richText';
 
 interface ConceptPopupProps {
   glossaryId: string | null;
@@ -68,17 +69,17 @@ export const ConceptPopup: React.FC<ConceptPopupProps> = ({
         <div className="p-5 overflow-y-auto scroll-warm space-y-4 text-sm text-[#1C1917]">
           <div>
             <div className="text-[11px] font-semibold text-[#B45309] mb-1">Basically...</div>
-            <p className="leading-relaxed text-[#1C1917]">{entry.basically}</p>
+            <p className="leading-relaxed text-[#1C1917]">{renderRichInline(entry.basically)}</p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="rounded-xl bg-[#FAF7F2] border border-[#E7E2D9] p-3">
               <div className="text-[11px] font-semibold text-[#57534E] mb-1">Everyday Analogy</div>
-              <p className="text-xs text-[#1C1917] leading-relaxed">{entry.analogy}</p>
+              <p className="text-xs text-[#1C1917] leading-relaxed">{renderRichInline(entry.analogy)}</p>
             </div>
             <div className="rounded-xl bg-[#FAF7F2] border border-[#E7E2D9] p-3">
               <div className="text-[11px] font-semibold text-[#57534E] mb-1">Why We Use It</div>
-              <p className="text-xs text-[#1C1917] leading-relaxed">{entry.why}</p>
+              <p className="text-xs text-[#1C1917] leading-relaxed">{renderRichInline(entry.why)}</p>
             </div>
           </div>
 
@@ -105,14 +106,14 @@ export const ConceptPopup: React.FC<ConceptPopupProps> = ({
           </div>
 
           <div className="space-y-2 text-xs leading-relaxed">
-            <p><strong className="text-[#1C1917]">Behind the scenes:</strong> <span className="text-[#57534E]">{entry.behindScenes}</span></p>
-            <p><strong className="text-[#BE123C]">Common mix-up:</strong> <span className="text-[#57534E]">{entry.mixUp}</span></p>
+            <p><strong className="text-[#1C1917]">Behind the scenes:</strong> <span className="text-[#57534E]">{renderRichInline(entry.behindScenes)}</span></p>
+            <p><strong className="text-[#BE123C]">Common mix-up:</strong> <span className="text-[#57534E]">{renderRichInline(entry.mixUp)}</span></p>
           </div>
 
           {/* Quick Check */}
           <div className="rounded-xl bg-[#FFFBF2] border border-[#E7E2D9] p-3.5 space-y-2">
             <div className="text-[11px] font-semibold text-[#B45309]">Quick Check</div>
-            <p className="text-xs font-medium text-[#1C1917]">{entry.checkQ}</p>
+            <p className="text-xs font-medium text-[#1C1917]">{renderRichInline(entry.checkQ)}</p>
             <button
               type="button"
               onClick={() => setShowCheck((v) => !v)}
@@ -121,7 +122,7 @@ export const ConceptPopup: React.FC<ConceptPopupProps> = ({
               {showCheck ? 'Hide answer' : 'Tap to reveal answer'}
             </button>
             {showCheck && (
-              <p className="text-xs text-[#15803D] font-medium leading-relaxed pt-0.5">{entry.checkA}</p>
+              <p className="text-xs text-[#15803D] font-medium leading-relaxed pt-0.5">{renderRichInline(entry.checkA)}</p>
             )}
           </div>
 
@@ -370,7 +371,7 @@ export const HubModal: React.FC<HubModalProps> = ({
                   >
                     <div className="text-[11px] font-medium text-[#B45309]">{g.category}</div>
                     <div className="font-semibold text-sm text-[#1C1917]">{g.title}</div>
-                    <p className="text-xs text-[#57534E] line-clamp-2 leading-relaxed">{g.basically}</p>
+                    <p className="text-xs text-[#57534E] line-clamp-2 leading-relaxed">{renderRichInline(g.basically)}</p>
                   </button>
                 ))}
               </div>
