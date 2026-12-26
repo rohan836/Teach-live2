@@ -357,7 +357,7 @@ export const HubModal: React.FC<HubModalProps> = ({
                   type="text"
                   value={guideSearch}
                   onChange={(e) => setGuideSearch(e.target.value)}
-                  placeholder="Filter 70+ Python words, operators, and symbols..."
+                  placeholder="Filter 89 Python words, operators, and symbols..."
                   className="w-full pl-9 pr-3 py-2.5 rounded-lg bg-white border border-[#E7E2D9] text-sm focus:outline-none focus:border-[#B45309]"
                 />
               </div>

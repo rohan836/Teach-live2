@@ -1,0 +1,1135 @@
+# PyStudio — Transform the Learning Experience into an Interactive Animated Python Studio
+
+## 1. Your role
+
+Act as a senior frontend engineer, creative developer, educational animator, interaction designer, Python educator and learning-experience architect.
+
+You are working on my existing application.
+
+GitHub repository:
+https://github.com/rohan836/Teach-live2
+
+The current application is already good. I appreciate what you have built.
+
+Preserve its existing visual identity, curriculum, architecture, interactive features and working functionality.
+
+However, there is one fundamental problem we need to solve.
+
+The application explains many programming concepts through text, but it still requires people to imagine what is happening.
+
+I want the application itself to SHOW them what is happening.
+
+Transform the existing experience into something that feels like a beautifully animated, interactive educational film where people can pause, experiment, change values, observe consequences and execute real Python.
+
+Everything should feel understandable, connected and alive.
+
+---
+
+## 2. Understand my vision before writing code
+
+Imagine someone who has never written a single line of programming code.
+
+They open our application.
+
+They encounter an unfamiliar word such as "value."
+
+They click it.
+
+Currently, a popup appears with a definition, analogy, Python example and some additional information.
+
+That is useful, but it is still primarily text.
+
+I want something much more powerful.
+
+When someone clicks a concept, an interactive visual explanation should open.
+
+They should see actual illustrated objects.
+
+The objects should move.
+
+Labels should attach to things.
+
+Numbers should change.
+
+Containers should open.
+
+Values should travel through expressions.
+
+Instructions should execute visually.
+
+The person should be able to interact with the demonstration and discover how the concept works.
+
+The experience should combine:
+
+- The clarity of an exceptional programming educator.
+- The visual intuition of mathematical educational animations.
+- The physical responsiveness of interactive simulations.
+- The storytelling of animated educational cartoons.
+- The freedom of a real Python programming environment.
+- The presentation quality of a professional 16:9 teaching studio.
+
+Use original explanations, illustrations and animations.
+
+Do not display the names of educators, institutions, teaching methodologies or inspirational references anywhere in the application.
+
+---
+
+## 3. First, audit the complete existing project
+
+Before implementing changes, thoroughly inspect the current project.
+
+Review the actual working copy, because it may contain changes newer than the GitHub version.
+
+Inspect at minimum:
+
+- src/App.tsx
+- src/types.ts
+- src/index.css
+- src/data/glossary.ts
+- src/data/lessons.ts
+- src/data/tables.ts
+- src/components/Modals.tsx
+- src/components/LinkedText.tsx
+- src/components/VisualStage.tsx
+- src/components/MiniProjectLab.tsx
+- src/components/LivePythonLab.tsx
+- Existing practice components
+- Existing reference table components
+- Python execution utilities
+- Storage and preference utilities
+- Existing project instruction files
+
+Understand how everything currently works before changing it.
+
+The previously reviewed GitHub version contained approximately 89 glossary entries and 12 structured lessons.
+
+Audit every concept, explanation, analogy, demonstration, runnable example, practice question and reference table.
+
+Find problems independently.
+
+Do not limit your investigation to the example I give you below.
+
+Look for:
+
+- Shallow explanations.
+- Unexplained terminology.
+- Disconnected analogies.
+- Examples that change halfway through an explanation.
+- Concepts that are difficult to visualize.
+- Technically incorrect explanations.
+- Code that does not execute independently.
+- Examples that produce no understandable feedback.
+- Questions unrelated to the demonstrated example.
+- Static visuals that should respond dynamically.
+- Animations that are disconnected from actual code execution.
+- Explanations that assume prior knowledge.
+- Missing opportunities for interaction.
+- Existing features that were promised but remain incomplete.
+
+Fix the underlying problems throughout the application.
+
+---
+
+## 4. The most important educational rule
+
+ONE CONCEPT.
+ONE COHERENT STORY.
+ONE SYNCHRONIZED VISUAL STATE.
+ONE MATCHING PYTHON EXAMPLE.
+
+Every concept explanation should connect these elements:
+
+1. An interesting opening question.
+2. A familiar everyday situation.
+3. A clear animated illustration.
+4. A conversational explanation.
+5. A matching Python example.
+6. A visual representation of execution.
+7. An interactive experiment.
+8. An observable result.
+9. A common mistake.
+10. An understanding check.
+11. Optional deeper technical knowledge.
+
+All these elements should describe the same situation.
+
+Do not explain a concept using sugar, switch to someone's age in the Python code, and then ask a question about cups.
+
+That forces beginners to understand three different situations while they are still trying to understand one programming concept.
+
+Maintain continuity.
+
+Whenever you introduce an analogy, explicitly explain:
+
+- What each object represents.
+- What each movement represents.
+- Which part corresponds to the Python code.
+- What changes.
+- What remains unchanged.
+- Why the concept is useful.
+- Where the analogy stops matching real Python behavior.
+
+---
+
+## 5. Writing and explanation quality
+
+Write like an exceptionally patient, enthusiastic and intelligent person explaining something across a table.
+
+Use natural conversational English.
+
+Assume absolutely no programming experience.
+
+Begin with curiosity before introducing formal terminology.
+
+Encourage the person to think.
+
+Ask natural questions such as:
+
+- What do you think will happen?
+- Why would we need this?
+- What exactly changed here?
+- Where did this number come from?
+- What happens if we remove this?
+- Can you predict the result?
+- Could we solve this differently?
+- Let's slow down and watch what happens.
+
+Avoid repeating these phrases mechanically.
+
+Explain every meaningful unfamiliar concept.
+
+Do not impose artificial word limits.
+
+Simple concepts may need only a few sentences.
+
+Difficult concepts deserve a thoughtful explanation, an illustration, an experiment and additional clarification.
+
+Use progressive disclosure to prevent overwhelming the screen.
+
+Organize understanding into three levels:
+
+### Level 1 — In Simple Words
+
+Explain the immediate meaning using ordinary language.
+
+### Level 2 — Let's Understand Why
+
+Explain the practical problem, reasoning and purpose through interactive demonstrations.
+
+### Level 3 — Behind the Scenes
+
+Explain accurate technical details for anyone who wants to explore further.
+
+Keep advanced implementation details optional.
+
+Never sacrifice technical accuracy to make an explanation sound simple.
+
+---
+
+## 6. Redesign the existing concept popup
+
+Transform the current ConceptPopup into an Animated Concept Explorer.
+
+Preserve the existing glossary system and valuable content.
+
+The current narrow text-oriented popup should become a larger, visually rich, interactive learning experience.
+
+### Desktop layout
+
+Use approximately 90–95% of the available viewport width, with appropriate maximum dimensions.
+
+Create two coordinated areas:
+
+LEFT SIDE — Approximately 55–60%
+
+- Large animated illustration.
+- Interactive objects.
+- Dynamic labels.
+- Visual relationships.
+- Simulation controls.
+- Relevant visual feedback.
+
+RIGHT SIDE — Approximately 40–45%
+
+- Concept title.
+- Current conversational explanation.
+- Relevant Python code.
+- Highlighted instruction.
+- Current result.
+- Prediction or interaction question.
+
+BOTTOM CONTROL AREA
+
+- Restart
+- Previous
+- Play
+- Pause
+- Next
+- Replay
+- Playback speed
+- Step progress
+- Expand animation
+- Open in Live Python
+
+Keep important controls accessible without scrolling through a long explanation.
+
+Allow the animated demonstration to expand into a full-screen presentation.
+
+Allow the person to switch to a complete reading view.
+
+On mobile devices, create a responsive experience that keeps each illustration close to its corresponding explanation.
+
+Preserve the existing warm editorial visual identity.
+
+Do not turn the application into a childish, excessively colorful cartoon.
+
+Make it playful, sophisticated, clean and educational.
+
+---
+
+## 7. The animation quality I expect
+
+This is extremely important.
+
+Adding fade-in animations to cards, making buttons bounce or sliding text onto the screen is insufficient.
+
+I want genuine animated educational demonstrations happening INSIDE the illustrations.
+
+For example, when an object is added to a container, the viewer should actually see the object moving into the container.
+
+When a variable changes, the viewer should actually see the relationship between the name and the value change.
+
+When a calculation occurs, the viewer should see the intermediate calculation.
+
+When a function receives information, the viewer should see the information enter the function, become processed and produce a result.
+
+Use animation techniques such as:
+
+- Smooth acceleration and deceleration.
+- Gravity.
+- Physical falling.
+- Gentle bouncing.
+- Squash and stretch.
+- Subtle jiggle.
+- Rotation and settling.
+- Object anticipation.
+- Moving shadows.
+- Soft lighting.
+- Glass transparency.
+- Gradients and dimensional highlights.
+- Particle movement.
+- Drawing animated arrows.
+- Moving and attaching labels.
+- Expanding and contracting containers.
+- Smooth transformations.
+- Animated counting.
+- Step-by-step evaluation.
+- Camera focus and controlled zoom.
+- Before-and-after transitions.
+
+Use these techniques purposefully.
+
+Every important movement should help explain an idea.
+
+Avoid constant decorative motion, excessive effects, unnecessary confetti and animations that compete with the explanation.
+
+The experience should feel like a professionally produced interactive educational animation.
+
+---
+
+## 8. Technology selection
+
+You have permission to use appropriate frontend animation technologies and install necessary compatible npm packages in the existing project.
+
+Keep the current React, TypeScript and Vite architecture.
+
+Recommended technology choices:
+
+### SVG
+
+Use for crisp, scalable illustrations, containers, labels, arrows, diagrams and educational objects.
+
+### GSAP
+
+Use for precise animation timelines, coordinated movement, easing, sequencing, pause, replay and controlled transitions.
+
+### CSS transforms
+
+Use for lightweight effects, responsive interactions, highlights, shadows and simple physical feedback.
+
+### Canvas 2D
+
+Use when simulations require many moving particles or more complex procedural visual effects.
+
+### Matter.js
+
+Use selectively when actual collision detection, gravity and physical simulation provide meaningful educational benefits.
+
+### Three.js
+
+Use selectively for genuine 3D environments or objects where depth improves understanding.
+
+You may create sophisticated 3D illustrations, materials, lighting and camera movement when appropriate.
+
+Do not introduce unnecessary libraries.
+
+Begin with SVG and GSAP as the main animation system.
+
+Use additional technologies when they materially improve the learning experience.
+
+Do not depend on external generated videos, paid APIs or online image-generation services for ordinary educational animations.
+
+Create the illustrations and animations programmatically so they remain interactive, editable and responsive to changing values.
+
+Maintain strong performance on ordinary laptops and projectors.
+
+---
+
+# 9. Complete reference example — The concept "Value"
+
+I am giving you ONE detailed example to establish the expected quality.
+
+Understand the teaching method behind it.
+
+Apply equivalent creativity, clarity and depth to the remaining concepts independently.
+
+Do not copy this exact sugar-jar analogy into unrelated lessons.
+
+## Current problem
+
+The current Value popup explains:
+
+- Sugar inside a jar.
+- A variable representing someone's age.
+- A quick question involving cups.
+
+These examples are disconnected.
+
+Someone might still wonder:
+
+Where is the jar?
+
+Which thing is the variable?
+
+Which thing is the value?
+
+Is the sugar the value?
+
+Is the entire jar a variable?
+
+What does the Python code have to do with the sugar?
+
+We need to eliminate this confusion.
+
+## Scene 1 — Start with curiosity
+
+Create a beautiful animated transparent glass jar containing exactly three sugar cubes.
+
+Draw the actual jar.
+
+Include a wooden lid, subtle glass reflections, soft shadows and recognizable sugar cubes.
+
+Use original SVG or appropriate 3D rendering.
+
+Display this opening explanation:
+
+"Imagine I give you this jar.
+
+Can you tell me how many sugar cubes are inside?"
+
+Allow the person to predict the answer.
+
+Animate the sugar cubes being highlighted individually.
+
+Count them visually.
+
+1...
+
+2...
+
+3...
+
+Reveal a large number 3 beside the jar.
+
+Explain:
+
+"Three.
+
+We just discovered a piece of information.
+
+The number three tells us how many sugar cubes are inside this jar.
+
+In programming, we call a piece of data like this a value."
+
+Pause so the person can understand.
+
+## Scene 2 — Give the information a name
+
+Move the number 3 slightly away from the jar.
+
+Ask:
+
+"But imagine tomorrow you see the number 3 written on a piece of paper.
+
+Would you know what that number means?
+
+Three people?
+
+Three cups?
+
+Three rupees?
+
+How could we remember what this number actually represents?"
+
+Animate a paper label unfolding.
+
+The label reads:
+
+sugar_cubes
+
+Move the label into position.
+
+Draw an animated arrow connecting the name to the number.
+
+sugar_cubes → 3
+
+Explain:
+
+"Let's give this number a meaningful name.
+
+We'll call it sugar_cubes.
+
+Now whenever we see that name, we know which information we're talking about."
+
+## Scene 3 — Introduce Python
+
+Reveal the Python instruction gradually.
+
+    sugar_cubes = 3
+
+Highlight the different parts individually.
+
+When sugar_cubes is highlighted, highlight the physical paper label.
+
+When 3 is highlighted, highlight the three cubes and their count.
+
+When = is highlighted, animate the connection being established.
+
+Explain:
+
+"sugar_cubes is the variable name.
+
+3 is the value.
+
+The equals sign tells Python to associate that name with the value."
+
+Make the analogy completely clear:
+
+"The jar helps us picture the situation.
+
+Our Python program is remembering how many sugar cubes there are.
+
+The jar itself is simply part of our demonstration.
+
+The name is sugar_cubes.
+
+The value is currently 3."
+
+Keep these relationships visually obvious.
+
+## Scene 4 — Let the person experiment
+
+Provide two interactive controls:
+
+[− Remove a cube]
+
+[+ Add a cube]
+
+When the person clicks Add a cube:
+
+1. The wooden lid rises.
+2. Another sugar cube appears above the opening.
+3. The cube falls with believable acceleration.
+4. It rotates slightly while falling.
+5. It lands inside the jar.
+6. The other cubes respond naturally.
+7. The jar gives a subtle impact jiggle.
+8. The sugar cube settles.
+9. The visible count updates from 3 to 4.
+10. The corresponding Python instruction appears.
+
+Show the instruction:
+
+    sugar_cubes = sugar_cubes + 1
+
+Slow down the explanation.
+
+Highlight sugar_cubes on the right side.
+
+Reveal its current value.
+
+    3 + 1
+
+Animate the calculation.
+
+    4
+
+Then update the relationship:
+
+    sugar_cubes → 4
+
+Explain:
+
+"Did you notice something interesting?
+
+The name stayed exactly the same.
+
+But the information associated with that name changed.
+
+We started with three sugar cubes.
+
+We added one more.
+
+Now we have four.
+
+This is why variables are useful. We can update information while continuing to use the same name."
+
+Allow the person to add and remove cubes repeatedly.
+
+Prevent impossible negative counts.
+
+Use a reasonable visible maximum.
+
+Make the illustration, count, explanation and Python code update together.
+
+## Scene 5 — Run the same example in real Python
+
+For the initial situation with three cubes and one addition, generate:
+
+    sugar_cubes = 3
+    sugar_cubes = sugar_cubes + 1
+    print(sugar_cubes)
+
+Expected output:
+
+    4
+
+Provide a Run in Live Python button.
+
+Use the existing real Python execution engine.
+
+If someone adds or removes more cubes, update the generated Python code to accurately reproduce those actions.
+
+Preserve previously edited personal code.
+
+Clearly distinguish simulation predictions from actual Python execution results.
+
+Do not fabricate execution results.
+
+## Scene 6 — Interactive understanding check
+
+Ask:
+
+"Can you tap the value in this instruction?"
+
+    sugar_cubes = 4
+
+Make each meaningful part clickable.
+
+If the person selects sugar_cubes:
+
+"That's the name we gave our information. Which part tells us how many sugar cubes we have?"
+
+If the person selects =:
+
+"This symbol helps Python associate the name with a value. Look at the number on its right."
+
+If the person selects 4:
+
+"Exactly. Four is the value currently associated with sugar_cubes."
+
+Adapt the answer to the actual simulation state.
+
+Animate the selected part and its corresponding visual object.
+
+## Scene 7 — Explore deeper
+
+Provide optional expandable questions:
+
+- Can a value be a word?
+- Can a value be a decimal number?
+- Can two variables refer to the same value?
+- What happens when we change a value?
+- Does Python really store physical boxes?
+- How does Python understand different kinds of information?
+
+Explain the technical details accurately and gradually.
+
+This is the minimum quality benchmark for the new experience.
+
+---
+
+## 10. Build a reusable animation architecture
+
+Do not create dozens of completely unrelated hardcoded animations.
+
+Build a reusable, maintainable educational animation system.
+
+Consider components such as:
+
+- ConceptExplorer
+- ConceptSceneRenderer
+- AnimationTimeline
+- SceneControls
+- AnimatedLabel
+- AnimatedArrow
+- AnimatedObject
+- ValueDisplay
+- CodeHighlighter
+- ExplanationPanel
+- PredictionCheck
+- SimulationControls
+
+Follow existing project conventions and adapt component names where appropriate.
+
+Create a structured system for defining:
+
+- Concept ID
+- Opening question
+- Learning objective
+- Scene type
+- Initial visual state
+- Animation steps
+- Explanation for each step
+- Highlighted Python tokens
+- Interactive controls
+- Generated Python code
+- Expected result
+- Common misconception
+- Understanding check
+- Related concepts
+
+Use strongly typed TypeScript structures.
+
+The visual state must be the single source of truth for the demonstration.
+
+Do not separately hardcode:
+
+- The number inside the animation.
+- The number inside the explanation.
+- The number inside the Python code.
+- The number inside the expected result.
+
+All these should derive from the same underlying demonstration state.
+
+Support deterministic animation playback.
+
+Every scene should be able to:
+
+- Play.
+- Pause.
+- Restart.
+- Move forward.
+- Move backward.
+- Change playback speed.
+- Restore its previous state.
+- Respond to user interaction.
+
+Use controllable animation timelines instead of uncontrolled chains of timers.
+
+Clean up animations and event listeners when leaving a scene.
+
+---
+
+## 11. Extend this experience throughout the entire application
+
+The Value example is only a reference.
+
+Apply the same underlying teaching principles to every existing glossary entry and lesson.
+
+Create reusable animation families for appropriate categories:
+
+- Names, values and references.
+- Data types.
+- Information storage.
+- Expression evaluation.
+- Arithmetic and mathematical transformations.
+- Text manipulation.
+- Input and output.
+- Type conversion.
+- Boolean logic.
+- Conditional branches.
+- Loops and repetition.
+- Functions.
+- Parameters and arguments.
+- Return values.
+- Scope and memory.
+- Python execution.
+- Syntax and punctuation.
+- Errors and debugging.
+
+Use your own creativity to design the best visualization for each concept.
+
+Some concepts deserve physical illustrations.
+
+Some deserve animated flow diagrams.
+
+Some deserve interactive code transformations.
+
+Some deserve mathematical visualization.
+
+Some deserve animated execution walkthroughs.
+
+Choose the most effective explanation method for each individual concept.
+
+Do not force unrelated concepts into identical animation templates.
+
+Do not simply animate the same generic illustration with different labels.
+
+Every concept must receive a meaningful educational improvement.
+
+---
+
+## 12. Fix technical and educational inaccuracies
+
+During the audit, review all explanations for Python correctness.
+
+Pay particular attention to existing issues such as:
+
+- Floor division being described as simply removing decimals.
+- Indentation being described as universally requiring exactly four spaces.
+- Standalone examples that call undefined functions.
+- Examples that contain comments but demonstrate no execution.
+- Explanations that suggest all Python programs always execute every line sequentially.
+- Variable illustrations that disagree with the current explanatory step.
+- Confusing physical analogies with actual Python memory behavior.
+- Technical terminology introduced without explanation.
+- Python results that differ from the visual demonstration.
+
+Find additional problems yourself.
+
+For intentionally broken examples, clearly explain that the mistake is deliberate.
+
+Show what went wrong.
+
+Demonstrate why it happened.
+
+Allow the person to repair it.
+
+Execute the corrected version.
+
+If a valid Python instruction produces no terminal output, explain why and visually demonstrate its effect.
+
+---
+
+## 13. Improve the existing live lessons
+
+Extend meaningful animation beyond the glossary popups.
+
+Review and improve:
+
+- Lesson introductions.
+- Learn sections.
+- Visual stages.
+- Mini-projects.
+- Code breakdowns.
+- Reference tables.
+- Interactive exercises.
+- Practice questions.
+- Error explanations.
+- Python execution traces.
+
+Whenever appropriate, synchronize:
+
+Current explanation
+→ Highlighted Python instruction
+→ Animated visual change
+→ Updated variable or state
+→ Observed result
+
+When someone changes a number, immediately show the relevant visual consequences.
+
+When someone advances an execution step, update the illustration.
+
+When someone edits a supported example and executes it, accurately represent the resulting state where execution data is available.
+
+Keep conceptual demonstrations clearly identified separately from actual Python execution.
+
+Do not pretend to understand arbitrary edited programs through a hardcoded animation.
+
+---
+
+## 14. Verify our previous projector workspace requirements
+
+Check whether the previous workspace improvements have been fully implemented.
+
+Preserve any completed work.
+
+Implement missing requirements:
+
+- Full-width Explain mode.
+- Side-by-side Split mode.
+- Full-width Code mode.
+- 25/75 and 75/25 presentation presets.
+- 35/65 and 65/35 presentation presets.
+- 50/50 presentation preset.
+- Draggable split divider.
+- Independent scrolling.
+- Fixed visible Python workspace while reading explanations.
+- Accessible editor and output.
+- Large projector-readable typography.
+- Preserved Python drafts.
+- Preserved explanation scroll position.
+- Responsive behavior inside the Google AI Studio preview.
+- A full-screen animation presentation option.
+
+Never force me to scroll through an entire lesson to find the Python editor.
+
+Switching between presentation modes must preserve my work.
+
+The primary task remains the animated educational experience.
+
+---
+
+## 15. Performance and accessibility
+
+Design for an ordinary laptop connected to a 16:9 projector.
+
+Maintain smooth animation and responsive interactions.
+
+Use:
+
+- Lazy loading for complex simulations.
+- Efficient SVG rendering.
+- Transform-based animations.
+- Controlled animation timelines.
+- Appropriate rendering cleanup.
+- Pausing of hidden animations.
+- Responsive image and illustration sizing.
+- Keyboard-accessible controls.
+- Reduced-motion support.
+- Accessible descriptions of visual demonstrations.
+
+Avoid unnecessary React rerenders during animation frames.
+
+Do not run all 89 concept animations simultaneously.
+
+Render the active scene when needed.
+
+When reduced motion is enabled, provide meaningful step-by-step visual state changes without continuous movement.
+
+If a 3D scene cannot render, provide an understandable fallback.
+
+Prevent popup keyboard actions from changing the underlying lesson.
+
+---
+
+## 16. Preserve permanent project memory
+
+Check whether AGENTS.md and DESIGN.md exist.
+
+Create them if missing.
+
+Update them if necessary.
+
+AGENTS.md should permanently document:
+
+- The educational purpose of PyStudio.
+- Conversational beginner-friendly explanations.
+- Consistent analogy, animation, code and output.
+- Projector-first presentation requirements.
+- Existing technical architecture.
+- Protection of working functionality.
+- Python accuracy.
+- Verification requirements.
+
+Keep AGENTS.md approximately 500–800 tokens.
+
+DESIGN.md should permanently document:
+
+- Existing visual identity.
+- Typography and colors.
+- Presentation layouts.
+- Educational animation principles.
+- Motion behavior.
+- Interactive concept explorer design.
+- Accessibility requirements.
+
+Keep DESIGN.md approximately 400–650 tokens.
+
+Reference DESIGN.md from AGENTS.md.
+
+Avoid unnecessary duplicate documentation files.
+
+Do not store this entire temporary implementation prompt inside permanent project instructions.
+
+---
+
+## 17. Implementation strategy
+
+Complete the work systematically.
+
+PHASE 1
+Audit the entire existing application and establish the permanent project instructions.
+
+PHASE 2
+Build the shared animated concept architecture.
+
+PHASE 3
+Complete the Value concept to an exceptional visual and educational standard.
+
+PHASE 4
+Test and refine that experience in the actual preview.
+
+PHASE 5
+Extend the animation system to all existing glossary concepts using appropriate reusable visualization families.
+
+PHASE 6
+Improve lesson demonstrations, reference tables, code explanations and practice interactions.
+
+PHASE 7
+Correct educational inaccuracies and verify synchronization with real Python.
+
+PHASE 8
+Complete remaining projector workspace requirements.
+
+PHASE 9
+Verify performance, responsiveness, accessibility and functionality.
+
+Do not stop after creating one impressive demonstration.
+
+Do not stop after creating the architecture.
+
+Do not leave empty components, placeholder illustrations or unfinished glossary entries.
+
+If the environment requires multiple development iterations, maintain an accurate implementation checklist and continue from the completed milestone.
+
+Never claim that the complete application has been upgraded when only one concept has been implemented.
+
+---
+
+## 18. Mandatory verification checklist
+
+Before considering the task complete, verify the following.
+
+### Animated experience
+
+[ ] Clicking Value opens a genuine animated explanation.
+[ ] A recognizable physical jar and sugar cubes are visible.
+[ ] Objects move inside the demonstration.
+[ ] Adding and removing cubes produces believable motion.
+[ ] Labels and values are visually distinguishable.
+[ ] The explanation responds to the simulation.
+[ ] The Python example matches the simulation.
+[ ] The actual Python output matches the demonstrated result.
+[ ] Previous, Next, Pause, Replay and Reset work correctly.
+[ ] The animation can expand for projector presentation.
+
+### Educational quality
+
+[ ] Every glossary entry has been audited.
+[ ] Every concept has an appropriate visual explanation or interactive walkthrough.
+[ ] Analogies match the corresponding code.
+[ ] Unfamiliar terminology is explained.
+[ ] Quick checks test the relevant concept.
+[ ] Standalone examples execute correctly.
+[ ] Intentional mistakes are clearly identified.
+[ ] Python explanations are technically accurate.
+[ ] No unexplained changes of example occur midway through a concept.
+
+### Existing application
+
+[ ] All 12 lessons remain functional.
+[ ] Mini-projects remain functional.
+[ ] Live Python remains functional.
+[ ] Practice activities remain functional.
+[ ] Reference tables remain functional.
+[ ] Existing glossary navigation remains functional.
+[ ] Personal editor drafts are preserved.
+[ ] Projector presentation modes work correctly.
+[ ] No background animation continues unnecessarily.
+[ ] No console errors or broken controls remain.
+
+### Viewport testing
+
+Test the actual application at:
+
+- 1920 × 1080
+- 1366 × 768
+- 1280 × 720
+- 1024 × 768
+- 900 × 600
+- 390 × 844
+
+Run:
+
+npm run lint
+npm run build
+
+Inspect the rendered application visually.
+
+Verify interaction behavior, animation timing and continuity.
+
+Fix problems discovered during verification.
+
+If any verification cannot be performed, report it honestly.
+
+---
+
+## 19. Final delivery report
+
+After implementation, provide a concise report containing:
+
+1. What you improved.
+2. Which animation technologies you selected and why.
+3. Which components you created or modified.
+4. Total glossary entries audited.
+5. Total completed animated demonstrations.
+6. Total completed interactive code walkthroughs.
+7. Educational inaccuracies corrected.
+8. Python examples verified.
+9. Previous projector requirements completed.
+10. Build and TypeScript verification results.
+11. Remaining unfinished work, if any.
+
+Give exact coverage numbers.
+
+Do not exaggerate completion.
+
+---
+
+## 20. Final instruction
+
+I want you to think like an educator and an animation director before thinking like a conventional website developer.
+
+The current application already has a good foundation.
+
+Keep it.
+
+Make it significantly clearer, more interactive, more visually understandable and more enjoyable to explore.
+
+Whenever you encounter a paragraph describing something that could be demonstrated visually, ask yourself:
+
+"Can I actually show this happening?"
+
+Whenever you introduce an analogy, ask:
+
+"Can the person see the object I am talking about?"
+
+Whenever you show Python code, ask:
+
+"Can the person understand what every meaningful part corresponds to?"
+
+Whenever something changes, ask:
+
+"Can the person watch that change happen?"
+
+The ultimate goal is that someone with absolutely zero programming experience can open this application, watch the demonstrations, interact with the objects, experiment with Python and genuinely understand what is happening.
+
+Make the invisible parts of programming visible.
+
+Make abstract concepts feel understandable.
+
+Make every interaction teach something.
+
+Proceed with the actual implementation in the existing project.

@@ -204,6 +204,7 @@ export interface FriendlyError {
 }
 
 export type TextScale = 'sm' | 'md' | 'lg';
+export type LayoutMode = 'split' | 'explain' | 'code';
 export type LeftTab = 'learn' | 'stage';
 export type RightTab = 'project' | 'code' | 'practice' | 'live';
 export type HubSection = 'tables' | 'guide' | 'errors' | 'roster' | null;
@@ -212,10 +213,61 @@ export interface AppPreferences {
   wordHints: boolean;
   textScale: TextScale;
   splitPct: number;
+  layoutMode: LayoutMode;
   swapped: boolean;
   soundOn: boolean;
   completedLessons: string[];
   roster: string[];
+  lessonDrafts: Record<string, string>;
+}
+
+export type ConceptSceneFamily =
+  | 'sugar_jar'
+  | 'memory_binding'
+  | 'data_type_lab'
+  | 'operator_machine'
+  | 'io_station'
+  | 'flow_track'
+  | 'loop_runner'
+  | 'function_machine'
+  | 'execution_pipeline'
+  | 'error_detective';
+
+export interface ConceptSceneStep {
+  title: string;
+  level: 1 | 2 | 3;
+  explanation: string;
+  code: string;
+  highlightToken?: string;
+  result?: string;
+  visualState: string;
+  prompt?: string;
+}
+
+export interface ConceptExploreQ {
+  q: string;
+  a: string;
+}
+
+export interface ConceptSceneSpec {
+  id: string;
+  family: ConceptSceneFamily;
+  openingQuestion: string;
+  learningGoal: string;
+  analogyKey?: string;
+  steps: ConceptSceneStep[];
+  exploreMore?: ConceptExploreQ[];
+  check?: {
+    question: string;
+    tokens: { text: string; role: 'name' | 'op' | 'value' | 'keyword' | 'punct'; feedback: string; correct?: boolean }[];
+  };
+  defaultParamA?: number;
+  defaultParamB?: number;
+  defaultText?: string;
+  defaultBoolA?: boolean;
+  defaultBoolB?: boolean;
+  intentionalBug?: boolean;
+  fixedCode?: string;
 }
 
 export interface MiniProjectState {
